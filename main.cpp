@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include "product.h"
 #include "sorting.h"
 #include "selection.h"
@@ -9,13 +10,20 @@ using namespace std;
 
 
 int main() {
+
+    int n ;
+    cin >> n;
     
  
-    product hamda;
+   vector<product> products = genrateproducts(n);
 
-    hamda.set_ProductID(10);
 
-    cout << hamda.ProductID;
+   for(int i = 0; i<n ; i++){
+    cout << products[i].ProductID << "|" << products[i].Priority << "|" << products[i].Price << "|" << products[i].Weight << "|" << endl;    
+
+   }
+
+
     
   
     

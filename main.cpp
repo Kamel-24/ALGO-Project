@@ -1,18 +1,7 @@
 #include <iostream>
-using namespace std;
-   class product  
-    {
-        public:
-        int ProductID;
-        int Price;
-        int Weight;
-        int Priority;
-        int ExpectedProfit;
+#include "product.h"
 
-        void set_ProductID(int num){
-            ProductID = num;
-        }
-    };
+using namespace std;
 
 
 int main() {

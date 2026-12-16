@@ -1,7 +1,9 @@
 #pragma once
+#include <cstddef>
+#include <random>
+#include <stdexcept>
+#include <utility>
 #include <vector>
-#include <cstdlib>
-#include <algorithm>
 #include "product.h"
 using namespace std;
 

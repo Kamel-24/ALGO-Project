@@ -10,21 +10,16 @@
 
 using namespace std;
 
+
+
 int main()
 {
-	srand(time(0));
 
 	// ID, Price, Weight, Priority, Profit
-	vector<product> items = {
-		{1, 50, 5, 1, 20},
-		{2, 10, 3, 2, 90},
-		{3, 70, 8, 3, 15},
-		{4, 30, 2, 1, 60},
-		{5, 20, 4, 2, 40}
-	};
+	vector<product> items = loadProducts("products100000.csv");
 
 
-	product a = kthCheapest(items, 2);
+	product a = kthCheapest(items, 50);
 	cout << "2nd cheapest: ID " << a.ProductID << " (price " << a.Price << ")" << endl;      // ID 5, 20
 
 	product m = medianPrice(items);

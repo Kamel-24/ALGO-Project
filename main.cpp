@@ -1,6 +1,12 @@
 #include <iostream>
+#include <vector>
 #include <ctime>
 #include "selection.h"
+#include "product.h"
+#include "sorting.h"
+#include "knapsack.h"
+#include "benchmark.h"
+
 using namespace std;
 
 int main()

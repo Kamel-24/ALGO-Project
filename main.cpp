@@ -1,30 +1,33 @@
 #include <iostream>
+#include <ctime>
+#include "selection.h"
 using namespace std;
-   class product  
-    {
-        public:
-        int ProductID;
-        int Price;
-        int Weight;
-        int Priority;
-        int ExpectedProfit;
 
-        void set_ProductID(int num){
-            ProductID = num;
-        }
-    };
+int main()
+{
+	srand(time(0));
+
+	// ID, Price, Weight, Priority, Profit
+	vector<product> items = {
+		{1, 50, 5, 1, 20},
+		{2, 10, 3, 2, 90},
+		{3, 70, 8, 3, 15},
+		{4, 30, 2, 1, 60},
+		{5, 20, 4, 2, 40}
+	};
 
 
-int main() {
-    
- 
-    product hamda;
+	product a = kthCheapest(items, 2);
+	cout << "2nd cheapest: ID " << a.ProductID << " (price " << a.Price << ")" << endl;      // ID 5, 20
 
-    hamda.set_ProductID(10);
+	product m = medianPrice(items);
+	cout << "median price: " << m.Price << endl;                                             // 30
 
-    cout << hamda.ProductID;
-    
-  
-    
-    return 0;
+	product p1 = kthMostProfitable(items, 1);
+	cout << "1st most profitable: ID " << p1.ProductID << " (profit " << p1.ExpectedProfit << ")" << endl;  // ID 2, 90
+
+	product p2 = kthMostProfitable(items, 2);
+	cout << "2nd most profitable: ID " << p2.ProductID << " (profit " << p2.ExpectedProfit << ")" << endl;  // ID 4, 60
+
+	return 0;
 }

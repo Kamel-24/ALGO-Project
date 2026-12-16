@@ -6,6 +6,7 @@
 #include "sorting.h"
 #include "knapsack.h"
 #include "benchmark.h"
+#include "storage.h"
 
 using namespace std;
 

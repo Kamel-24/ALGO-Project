@@ -42,5 +42,21 @@ void merge(vector<product>& arr,int left, int mid, int right){
     
 }
 
+void mergeSort(vector<product>& arr, int left, int right) {
+
+    // Base case
+    if(left >= right){
+        return;
+    }
+    // Find middle
+    int mid = left + (right - left) / 2;
+    // Sort left half
+    mergeSort(arr, left, mid);
+    // Sort right half
+    mergeSort(arr, mid + 1, right);
+    // Merge both halves
+    merge(arr, left, mid, right);
+}
+
 
 #endif

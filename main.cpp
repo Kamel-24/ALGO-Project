@@ -30,44 +30,43 @@ int main()
 
 	// product p2 = kthMostProfitable(items, 2);
 	// cout << "2nd most profitable: ID " << p2.ProductID << " (profit " << p2.ExpectedProfit << ")" << endl;  // ID 4, 60
-    vector<product> items = {
-    {1, 500, 10, 2, 100},
-    {2, 200, 20, 3, 300},
-    {3, 800, 15, 1, 150},
-    {4, 100, 5, 4, 500}
-};
+    vector<product> items = loadProducts("products100.csv");
     vector<product> mergePrice = items;
     vector<product> mergeProfit = items;
     vector<product> quickPrice = items;
     vector<product> quickProfit = items;
 
     // Merge Sort
-    mergeSort(mergePrice, 0, mergePrice.size() - 1, byPrice);
+
+    long long duration = benchmark([&](){mergeSort(mergePrice, 0, mergePrice.size() - 1, byPrice);});
+    
     mergeSort(mergeProfit, 0, mergeProfit.size() - 1, byProfit);
 
     // Randomized QuickSort
     randomizedQuickSort(quickPrice, 0, quickPrice.size() - 1, byPrice);
     randomizedQuickSort(quickProfit, 0, quickProfit.size() - 1, byProfit);
 
-    for (const auto& p : mergePrice)
-    cout << p.ProductID << " Price: " << p.Price << " || ";
+    // for (const auto& p : mergePrice)
+    // cout << p.ProductID << " Price: " << p.Price << " || ";
+     cout << endl << duration; 
     
-    cout << endl;
+    // cout << endl;
 
-    for (const auto& p : mergeProfit)
-    cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
+    // for (const auto& p : mergeProfit)
+    // cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
 
 
-    cout << endl;
+    // cout << endl;
 
-    for (const auto& p : quickPrice)
-    cout << p.ProductID << " price: " << p.Price << " || ";
+    // for (const auto& p : quickPrice)
+    // cout << p.ProductID << " price: " << p.Price << " || ";
 
-    cout << endl;
+    // cout << endl;
 
-    for (const auto& p : quickProfit)
-    cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
+    // for (const auto& p : quickProfit)
+    // cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
 
+    // cout << endl << duration; 
 
 	return 0;
 }

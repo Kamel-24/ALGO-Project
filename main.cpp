@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <ctime>
+#include <string>
 #include "selection.h"
 #include "product.h"
 #include "sorting.h"
@@ -16,57 +17,53 @@ int main()
 {
 
 	// // ID, Price, Weight, Priority, Profit
-	// vector<product> items = loadProducts("products100000.csv");
+	// vector<string> files = {
+    // "products100.csv",
+    // "products1000.csv",
+    // "products10000.csv",
+    // "products100000.csv"
+    // };
 
-
-	// product a = kthCheapest(items, 50);
-	// cout << "2nd cheapest: ID " << a.ProductID << " (price " << a.Price << ")" << endl;      // ID 5, 20
-
-	// product m = medianPrice(items);
-	// cout << "median price: " << m.Price << endl;                                             // 30
-
-	// product p1 = kthMostProfitable(items, 1);
-	// cout << "1st most profitable: ID " << p1.ProductID << " (profit " << p1.ExpectedProfit << ")" << endl;  // ID 2, 90
-
-	// product p2 = kthMostProfitable(items, 2);
-	// cout << "2nd most profitable: ID " << p2.ProductID << " (profit " << p2.ExpectedProfit << ")" << endl;  // ID 4, 60
-    vector<product> items = loadProducts("products100.csv");
-    vector<product> mergePrice = items;
-    vector<product> mergeProfit = items;
-    vector<product> quickPrice = items;
-    vector<product> quickProfit = items;
-
-    // Merge Sort
-
-    long long duration = benchmark([&](){mergeSort(mergePrice, 0, mergePrice.size() - 1, byPrice);});
     
-    mergeSort(mergeProfit, 0, mergeProfit.size() - 1, byProfit);
 
-    // Randomized QuickSort
-    randomizedQuickSort(quickPrice, 0, quickPrice.size() - 1, byPrice);
-    randomizedQuickSort(quickProfit, 0, quickProfit.size() - 1, byProfit);
-
-    // for (const auto& p : mergePrice)
-    // cout << p.ProductID << " Price: " << p.Price << " || ";
-     cout << endl << duration; 
+    // cout << "dataset || Merge Sort  ||  QuickSort" << endl;
+    // for (int i =0 ; i<=3 ; i++){
+        
+    // vector<product> items = loadProducts(files[i]);
+    // vector<product> mergePrice = items;
+    // vector<product> quickPrice = items;
     
-    // cout << endl;
+    // int dataset = items.size();
+    
+    // long long mergetime = benchmark([&](){mergeSort(mergePrice, 0, mergePrice.size() - 1, byPrice);});
+    // long long quicktime = benchmark([&](){randomizedQuickSort(quickPrice, 0, quickPrice.size() - 1, byPrice);});
+    
+    // cout << dataset<< "  ||  "<< mergetime <<"  ||  "<< quicktime << endl;
 
-    // for (const auto& p : mergeProfit)
-    // cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
+    // }
 
+     vector<product> items = {
+        {1, 500, 4, 2, 40},
+        {2, 300, 5, 3, 50},
+        {3, 700, 6, 1, 65},
+        {4, 200, 3, 4, 30}
+    };
 
-    // cout << endl;
+    int W = 10;
 
-    // for (const auto& p : quickPrice)
-    // cout << p.ProductID << " price: " << p.Price << " || ";
+    KnapsackResult result = knapsack(items, W);
 
-    // cout << endl;
+    cout << "Knapsack Capacity: " << W << endl;
+    cout << "Maximum Profit: " << result.maxProfit << endl;
+    cout << "Total Weight: " << result.totalWeight << endl;
 
-    // for (const auto& p : quickProfit)
-    // cout << p.ProductID << " profit: " << p.ExpectedProfit << " || ";
+    cout << "\nSelected Products:\n";
 
-    // cout << endl << duration; 
+    for (const product& p : result.selectedProducts) {
+        cout << "Product ID: " << p.ProductID
+             << " | Weight: " << p.Weight
+             << " | Profit: " << p.ExpectedProfit << endl;
+    }
 
 	return 0;
 }
